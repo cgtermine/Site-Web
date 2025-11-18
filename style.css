@@ -1,0 +1,216 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #22252a;
+    color: #d9d9d9;
+    line-height: 1.6;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ==== BACKGROUND PAGES ==== */
+body.accueil { background-image: url("images/fond-drone.jpg"); }
+body.services { background-image: url("images/fond-services.jpg"); }
+body.projets { background-image: url("images/fond-projets.jpg"); }
+body.nouscontacter { background-image: url("images/fond-services.jpg"); }
+
+/* ===================== HEADER ===================== */
+header {
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1c1f23;
+    padding: 10px 25px;
+    transition: background-color 0.3s ease;
+}
+
+header h1 {
+    color: #1e90ff;
+    font-size: 1.4em;
+    white-space: nowrap;
+}
+
+/* ===================== NAVIGATION ===================== */
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #1e90ff;
+}
+
+/* ===================== BURGER MENU ===================== */
+.menu-toggle {
+    display: none; /* caché sur grand écran */
+    font-size: 1.8em;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===================== MODE MOBILE ===================== */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        position: fixed; /* reste au-dessus quand scroll */
+        top: 60px; /* juste sous le header */
+        right: 0;
+        left: 0;
+        background-color: #1c1f23;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        text-align: center;
+        gap: 10px;
+
+        /* transitions */
+        transform: translateY(-20px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        z-index: 999;
+    }
+
+    nav.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    nav a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        width: 100%;
+    }
+
+    nav a:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ===================== HERO ===================== */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero .overlay {
+    text-align: center;
+    background: rgba(34, 37, 42, 0.75);
+    padding: 50px;
+    border-radius: 15px;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    color: #3399ff;
+    text-shadow: 0 0 20px #3399ff;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 1.2rem;
+    color: #cfcfcf;
+}
+
+.hero button {
+    background: #3399ff;
+    color: #22252a;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 15px #3399ff;
+}
+
+.hero button:hover {
+    background: #1a73e8;
+    box-shadow: 0 0 25px #3399ff;
+}
+
+/* ===================== SECTIONS ===================== */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #3399ff;
+    text-shadow: 0 0 15px #3399ff;
+}
+
+/* ===================== CARTES (MODIFIÉES) ===================== */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+/* Individual card — modern glass effect */
+.card {
+    background: rgba(255, 255, 255, 0.08); /* transparence douce */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 30px 25px;
+    border-radius: 18px;
+
+    flex: 1 1 280px;
+    max-width: 350px;
+
+    color: #f0f0f0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    text-align: center;
+
+    /* Ombre premium */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+}
+
+.card:hover,
+.card:focus {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+    outline: none;
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+    background: #1a1d22;
+    color: #999;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
